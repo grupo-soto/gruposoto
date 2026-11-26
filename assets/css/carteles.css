@@ -97,7 +97,10 @@ main { padding-top: var(--barra); }
 
 /* ─── Inicio: la portada (el vídeo 3D) y por dónde seguir ───────────────────────────────────────────────── */
 .js .portada__nombre { visibility: hidden; }
-.portada__video { position: relative; height: min(125vw, calc(100svh - var(--barra) - 170px)); min-height: 340px; overflow: hidden; background: var(--tinta); }
+/* la portada ocupa justo la primera pantalla: el vídeo se queda con lo que dejan el nombre y la entrada, así «Grupo Soto»
+   se ve siempre sin bajar (26-11) */
+.portada { display: flex; flex-direction: column; min-height: calc(100svh - var(--barra)); }
+.portada__video { position: relative; flex: 1 1 auto; min-height: min(62vw, 300px); max-height: 125vw; overflow: hidden; background: var(--tinta); }
 .portada__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* el vídeo completo, con sonido, se ve entero (con bandas) ahí mismo, en lugar del bucle */
 .portada__video .portada__pelicula { object-fit: contain; background: var(--negro); visibility: hidden; }
@@ -116,10 +119,10 @@ main { padding-top: var(--barra); }
 .portada__cerrar:hover { background: var(--tinta); color: var(--papel); }
 .portada__video.is-cine .portada__ver { display: none; }
 .js .portada__video.is-cine .portada__cerrar { display: inline-flex; }
-.portada__texto { display: grid; gap: 18px; padding-block: 22px 44px; }
-.portada__nombre { font-size: clamp(56px, 17vw, 200px); line-height: .86; font-weight: 760; letter-spacing: -.05em; white-space: nowrap; }
-.portada__lado { display: grid; gap: 20px; justify-items: start; }
-.portada__entrada { max-width: 34ch; font-size: clamp(19px, 5vw, 24px); line-height: 1.32; font-weight: 300; letter-spacing: -.012em; text-wrap: pretty; }
+.portada__texto { flex: none; display: grid; gap: 14px; padding-block: 18px 22px; }
+.portada__nombre { font-size: clamp(52px, min(16vw, 9.5svh), 200px); line-height: .86; font-weight: 760; letter-spacing: -.05em; white-space: nowrap; }
+.portada__lado { display: grid; gap: 16px; justify-items: start; }
+.portada__entrada { max-width: 34ch; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.32; font-weight: 300; letter-spacing: -.012em; text-wrap: pretty; }
 .portada__entrada b { font-weight: 600; }
 .portada__acciones { display: flex; flex-wrap: wrap; gap: 10px; }
 .rutas { padding-block: 8px 112px; }
@@ -431,13 +434,16 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
   .barra { gap: 24px; }
   .barra__tel { margin-left: 12px; }
   .barra__menu, .menu { display: none !important; }
-  .portada__video { height: calc(100svh - var(--barra) - 168px); min-height: 520px; }
+  .portada { min-height: max(520px, calc(100svh - var(--barra))); }
+  .portada__video { min-height: 340px; max-height: none; }
   .portada__ver { bottom: 28px; }
   .portada__cerrar { top: 20px; }
-  .portada__texto { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(40px, 5vw, 96px); padding-block: 30px 104px; }
-  .portada__nombre { font-size: min(11.5vw, 180px); }
-  .portada__lado { padding-bottom: 12px; }
-  .portada__entrada { font-size: clamp(19px, 1.5vw, 24px); }
+  .portada__texto { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(32px, 4vw, 80px); padding-block: 22px 26px; }
+  .portada__nombre { font-size: min(10.8vw, 17svh, 180px); }
+  /* a la derecha del nombre: la entrada, ancha para que quede en dos o tres líneas, y debajo los botones */
+  .portada__lado { gap: 14px; padding-bottom: 6px; }
+  .portada__entrada { max-width: 44ch; font-size: clamp(17px, 1.25vw, 21px); }
+  .portada__acciones { flex-wrap: nowrap; }
   .ruta { grid-template-columns: minmax(0, 1fr) minmax(0, 30ch) auto; grid-template-areas: "t p i"; gap: 32px; padding: 30px 0 32px; }
   .ruta__p { font-size: 16px; }
   .nueve { padding-block: 128px 16px; }

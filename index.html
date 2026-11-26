@@ -12,7 +12,12 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="Grupo Soto · Siempre a punto, siempre en marcha">
 <meta property="og:description" content="Nueve empresas y una sola llamada para toda la obra: 916 92 15 60.">
-<meta property="og:image" content="assets/video/portada-quieta.webp">
+<meta property="og:image" content="https://gruposoto.net/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gruposoto.net/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gruposoto.net/">
 <link rel="preload" href="assets/marca/fuentes/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/marca/fuentes/fuentes.css">
 <link rel="stylesheet" href="assets/marca/colores.css">
@@ -77,12 +82,12 @@
 <main id="contenido">
 
   <!-- ─── Portada: el vídeo 3D del grupo (piezas/grupo-soto/2026-10 Vídeo corporativo; los archivos salen con
-       scripts/video-portada.py). Arriba, en bucle y sin sonido, el principio del vídeo limpio: el plano se dibuja, sube
-       la maqueta blanca, entra el color y la cámara baja a la obra de Mava (portada.mp4, 16:9, o portada-movil.mp4, 4:5).
+       scripts/video-portada.py). Arriba, sin sonido, el vídeo 3D entero y limpio, una sola vez: del plano que se dibuja
+       a la ciudad centrada del final, donde se queda quieto (portada.mp4, 16:9, o portada-movil.mp4, 4:5).
        El botón lo cambia, ahí mismo, por el vídeo completo con música, fichas y logo (grupo-soto.mp4) ─── -->
   <section class="portada" aria-labelledby="portada-t">
     <div class="portada__video" data-caja>
-      <video data-portada muted playsinline loop preload="none" poster="assets/video/portada-quieta.webp"
+      <video data-portada muted playsinline preload="none" poster="assets/video/portada-quieta.webp"
         data-poster-inicio="assets/video/portada-inicio.webp"
         data-src="assets/video/portada.mp4" data-src-movil="assets/video/portada-movil.mp4" aria-hidden="true"></video>
       <video class="portada__pelicula" id="pelicula" data-pelicula controls playsinline preload="none" tabindex="-1"
