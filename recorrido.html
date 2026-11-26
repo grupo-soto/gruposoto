@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recorrido · Grupo Soto</title>
+<meta name="description" content="Grupo Soto, nueve empresas: obra civil, transporte de obra, planta de hormigón, maquinaria, restauración de terrenos, química profesional, turismos e inmuebles. Una sola llamada: 916 92 15 60.">
+<meta name="theme-color" content="#F5F4F1">
+<link rel="icon" href="assets/marca/logos/gs-iso.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Recorrido · Grupo Soto">
+<meta property="og:description" content="Nueve empresas y una sola llamada para toda la obra: 916 92 15 60.">
+<meta property="og:image" content="assets/recorrido/poster.webp">
+<link rel="preload" href="assets/marca/fuentes/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/marca/fuentes/fuentes.css">
+<link rel="stylesheet" href="assets/marca/colores.css">
+<link rel="stylesheet" href="assets/css/carteles.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__rs)document.documentElement.classList.remove('js')},2500)</script>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="barra__marca" href="index.html" aria-label="Grupo Soto, inicio">
+    <img class="barra__logo" src="assets/marca/logos/gs-logo.png" alt="Grupo Soto" width="640" height="141">
+    <img class="barra__logo barra__logo--claro" src="assets/marca/logos/gs-logo-light.png" alt="" width="640" height="141" aria-hidden="true">
+  </a>
+  <nav class="barra__nav" aria-label="Principal">
+    <a href="index.html">Inicio</a>
+    <a href="recorrido.html" aria-current="page">Recorrido</a>
+    <a href="empresas.html">Empresas</a>
+    <a href="grupo.html">El grupo</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+  <a class="barra__tel" href="tel:+34916921560" aria-label="Llamar al 916 92 15 60"><span class="barra__tel-c">Llamar</span><span class="barra__tel-l">916 92 15 60</span></a>
+  <button class="barra__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menú</button>
+</header>
+<div class="menu" id="menu" data-menu-panel hidden>
+  <nav class="menu__nav" aria-label="Páginas">
+    <a href="index.html"><span>01</span>Inicio</a>
+    <a href="recorrido.html" aria-current="page"><span>02</span>Recorrido</a>
+    <a href="empresas.html"><span>03</span>Empresas</a>
+    <a href="grupo.html"><span>04</span>El grupo</a>
+    <a href="contacto.html"><span>05</span>Contacto</a>
+  </nav>
+  <p class="menu__pie"><a href="tel:+34916921560">916 92 15 60</a><a href="mailto:admon@gruposoto.net">admon@gruposoto.net</a></p>
+</div>
+
+<main id="contenido">
+
+  <!-- ─── El recorrido: el mapa del grupo hecho a puro código (WebGL2, src/recorrido.js) con la estética de 3dmk.com; el
+       scroll lleva la cámara de empresa en empresa. A un lado, la leyenda del plano y la ficha de cada parada; al otro,
+       el mapa con la etiqueta de cada recinto y la escala ─── -->
+  <section class="recorrido" id="inicio" aria-labelledby="recorrido-t" data-recorrido>
+    <div class="recorrido__escenario" data-plano>
+      <canvas class="recorrido__lienzo" data-lienzo aria-hidden="true"></canvas>
+      <div class="marcas" data-marcas aria-hidden="true"></div>
+      <svg class="cotas" data-cotas aria-hidden="true"></svg>
+      <span class="guia" data-guia aria-hidden="true"><i></i></span>
+      <nav class="leyenda" aria-label="Capítulos del recorrido">
+          <ol>
+            <li><button type="button" data-ir="grupo" style="--c:var(--gs-piedra)"><span>01</span>Grupo Soto</button></li>
+            <li><button type="button" data-ir="mava2000" style="--c:var(--co-mava2000)"><span>02</span>Mava 2000</button></li>
+            <li><button type="button" data-ir="orbita" style="--c:var(--co-orbita)"><span>03</span>Órbita</button></li>
+            <li><button type="button" data-ir="soto-ecotrans" style="--c:var(--co-soto-ecotrans)"><span>04</span>Soto-Ecotrans</button></li>
+            <li><button type="button" data-ir="reverso" style="--c:var(--co-reverso)"><span>05</span>Reverso</button></li>
+            <li><button type="button" data-ir="guica" style="--c:var(--co-guica)"><span>06</span>Guica</button></li>
+            <li><button type="button" data-ir="zentromachine" style="--c:var(--co-zentromachine)"><span>07</span>Zentromachine</button></li>
+            <li><button type="button" data-ir="stam" style="--c:var(--co-stam)"><span>08</span>Stam</button></li>
+            <li><button type="button" data-ir="reciclados-soto" style="--c:var(--co-reciclados-soto)"><span>09</span>Reciclados Soto</button></li>
+            <li><button type="button" data-ir="evorabeja" style="--c:var(--co-evorabeja)"><span>10</span>Évora Beja</button></li>
+            <li><button type="button" data-ir="cierre" style="--c:var(--gs-piedra)"><span>11</span>Siempre en marcha</button></li>
+          </ol>
+        </nav>
+      <p class="recorrido__paso" aria-hidden="true"><b data-paso>01</b> / 11 · <span data-paso-nombre>Grupo Soto</span></p>
+      <ol class="capitulos" data-capitulos>
+        <li class="capitulo capitulo--panel capitulo--grupo" data-capitulo="grupo" style="--c:var(--gs-pizarra)">
+          <h1 class="capitulo__nombre" id="recorrido-t">Grupo Soto</h1>
+          <p class="capitulo__t">Nueve empresas <b>alrededor de una obra</b></p>
+          <p class="capitulo__p">En el centro del mapa está la obra que levantamos; alrededor, la planta de hormigón, los camiones, las máquinas y el resto de nuestras empresas. Baja y te las presentamos una a una.</p>
+          <div class="capitulo__acciones">
+            <a class="boton boton--tinta" href="empresas.html">Ver las empresas</a>
+            <a class="boton" href="tel:+34916921560">916 92 15 60</a>
+          </div>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="mava2000" style="--c:var(--co-mava2000)">
+          <img class="capitulo__logo" src="assets/marca/logos/mava2000-horizontal.svg" alt="Mava 2000" loading="lazy">
+          <h2 class="capitulo__t">Construimos <b>la obra</b></h2>
+          <p class="capitulo__p">En el centro del mapa, Mava 2000 levanta un edificio. Hace obra civil y edificación para ayuntamientos y empresas, con las ISO 9001, 14001 y 45001.</p>
+          <a class="capitulo__ir" href="https://mava2000.es/" target="_blank" rel="noopener">mava2000.es <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="orbita" style="--c:var(--co-orbita)">
+          <img class="capitulo__logo" src="assets/marca/logos/orbita.png" alt="Órbita" loading="lazy">
+          <h2 class="capitulo__t">Alquilamos <b>turismos</b></h2>
+          <p class="capitulo__p">Mientras la obra arranca, Órbita alquila turismos a empresas y particulares, por días o para más tiempo.</p>
+          <a class="capitulo__ir" href="tel:+34916921560">Pregunta por Órbita · 916 92 15 60 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="soto-ecotrans" style="--c:var(--co-soto-ecotrans)">
+          <img class="capitulo__logo" src="assets/marca/logos/soto-ecotrans-horizontal.svg" alt="Soto-Ecotrans" loading="lazy">
+          <h2 class="capitulo__t">Transportamos <b>la obra</b></h2>
+          <p class="capitulo__p">Soto-Ecotrans mueve con su propia flota las tierras, los áridos, los escombros, los contenedores y la maquinaria, por Madrid y Toledo.</p>
+          <a class="capitulo__ir" href="https://soto-ecotrans.com/" target="_blank" rel="noopener">soto-ecotrans.com <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="reverso" style="--c:var(--co-reverso)">
+          <img class="capitulo__logo" src="assets/marca/logos/reverso-horizontal.svg" alt="Reverso" loading="lazy">
+          <h2 class="capitulo__t">Restauramos <b>el terreno</b></h2>
+          <p class="capitulo__p">Las tierras y los escombros limpios que salen de la obra no se pierden: Reverso rellena con ellos el hueco, lo deja plano y vuelve a plantarlo.</p>
+          <a class="capitulo__ir" href="https://recuperacionesyvertidossoto.com/" target="_blank" rel="noopener">Ver la web de Reverso <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="guica" style="--c:var(--co-guica)">
+          <img class="capitulo__logo" src="assets/marca/logos/guica.png" alt="Guica" loading="lazy">
+          <h2 class="capitulo__t">Formulamos <b>química profesional</b></h2>
+          <p class="capitulo__p">En su nave, Guica fabrica desde 1979 productos de limpieza profesional para hostelería, industria y automoción, con las ISO 9001 y 14001.</p>
+          <a class="capitulo__ir" href="https://www.guica.es/" target="_blank" rel="noopener">guica.es <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="zentromachine" style="--c:var(--co-zentromachine)">
+          <img class="capitulo__logo" src="assets/marca/logos/zentromachine-nombre.svg" alt="Zentromachine" loading="lazy">
+          <h2 class="capitulo__t">Vendemos <b>maquinaria</b></h2>
+          <p class="capitulo__p">Zentromachine compra y vende maquinaria de obra usada, y antes de venderla la revisa en su propio taller.</p>
+          <a class="capitulo__ir" href="https://www.subastaszentromachine.com/es" target="_blank" rel="noopener">Ver las máquinas <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="stam" style="--c:var(--co-stam)">
+          <img class="capitulo__logo" src="assets/marca/logos/stam.png" alt="Stam" loading="lazy">
+          <h2 class="capitulo__t">Equipamos <b>la obra</b></h2>
+          <p class="capitulo__p">Junto a la A-4, Stam alquila maquinaria e implementos revisados y listos para trabajar, para que ninguna obra se pare.</p>
+          <a class="capitulo__ir" href="tel:+34916921560">Pregunta por Stam · 916 92 15 60 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="reciclados-soto" style="--c:var(--co-reciclados-soto)">
+          <img class="capitulo__logo" src="assets/marca/logos/reciclados-soto-horizontal.svg" alt="Reciclados Soto" loading="lazy">
+          <h2 class="capitulo__t">Fabricamos <b>el hormigón</b></h2>
+          <p class="capitulo__p">En su planta, Reciclados Soto fabrica el hormigón para obra civil y edificación, y la hormigonera lo lleva desde aquí hasta la obra.</p>
+          <a class="capitulo__ir" href="https://recicladossoto.es/" target="_blank" rel="noopener">recicladossoto.es <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="capitulo capitulo--bocadillo" data-capitulo="evorabeja" style="--c:var(--co-evorabeja)">
+          <img class="capitulo__logo" src="assets/marca/logos/evorabeja.png" alt="Évora Beja" loading="lazy">
+          <h2 class="capitulo__t">Gestionamos <b>viviendas y locales</b></h2>
+          <p class="capitulo__p">De vuelta en la ciudad, Évora Beja gestiona, alquila y vende viviendas, locales y edificios.</p>
+          <a class="capitulo__ir" href="tel:+34916921560">Pregunta por Évora Beja · 916 92 15 60 <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="capitulo capitulo--panel capitulo--cierre" data-capitulo="cierre" style="--c:var(--gs-pizarra)">
+          <h2 class="capitulo__t">Siempre a punto, <b>siempre en marcha</b><i class="punto"></i></h2>
+          <p class="capitulo__p">Nueve empresas que se reparten la obra de principio a fin, y una sola llamada para ponerlas en marcha.</p>
+          <div class="capitulo__acciones">
+            <a class="boton boton--tinta" href="empresas.html">¿Qué necesitas?</a>
+            <a class="boton" href="tel:+34916921560">916 92 15 60</a>
+          </div>
+        </li>
+      </ol>
+        <div class="regla" aria-hidden="true">
+          <span class="regla__cota"><i data-regla></i><span data-regla-txt>1 km</span></span>
+          <span class="regla__ancho">Ancho de campo <b data-ancho>4.000 m</b></span>
+        </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie" data-tono="oscuro">
+  <div class="envolver">
+    <p class="pie__lema">Siempre a punto,<br>siempre en <span class="junto">marcha<i class="punto"></i></span></p>
+    <div class="pie__columnas">
+      <nav aria-labelledby="pie-empresas">
+        <h3 id="pie-empresas">Empresas</h3>
+        <ul>
+          <li><a href="https://mava2000.es/" target="_blank" rel="noopener">Mava 2000</a></li>
+          <li><a href="https://soto-ecotrans.com/" target="_blank" rel="noopener">Soto-Ecotrans</a></li>
+          <li><a href="https://recicladossoto.es/" target="_blank" rel="noopener">Reciclados Soto</a></li>
+          <li><a href="empresas.html#v-equipamos">Stam</a></li>
+          <li><a href="https://www.subastaszentromachine.com/es" target="_blank" rel="noopener">Zentromachine</a></li>
+          <li><a href="https://recuperacionesyvertidossoto.com/" target="_blank" rel="noopener">Reverso</a></li>
+          <li><a href="https://www.guica.es/" target="_blank" rel="noopener">Guica</a></li>
+          <li><a href="empresas.html#v-alquilamos">Órbita</a></li>
+          <li><a href="empresas.html#v-gestionamos">Évora Beja</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contacto</h3>
+        <p><a href="tel:+34916921560">916 92 15 60</a><br><a href="mailto:admon@gruposoto.net">admon@gruposoto.net</a></p>
+        <p>Autovía A-4, km 21,2<br>28320 Pinto (Madrid)</p>
+      </div>
+      <nav aria-labelledby="pie-legal">
+        <h3 id="pie-legal">Legal</h3>
+        <ul>
+          <li><a href="https://gruposoto.net/aviso-legal/">Aviso legal</a></li>
+          <li><a href="https://gruposoto.net/politica-de-privacidad/">Privacidad</a></li>
+          <li><a href="https://gruposoto.net/politica-de-cookies/">Cookies</a></li>
+          <li><a href="https://gruposoto.net/unete-a-nosotros/">Trabaja con nosotros</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pie__base">
+      <img src="assets/marca/logos/gs-logo-light.png" alt="Grupo Soto" width="640" height="141">
+      <p>© 2026 Grupo Soto Ingeniería y Construcción, S.L. · CIF B88354626</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/carteles.js"></script>
+</body>
+</html>
