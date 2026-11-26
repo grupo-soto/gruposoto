@@ -353,8 +353,72 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
   transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
 .verbo.is-activo::after { transform: scaleX(1); }
 
-/* ─── El grupo: la sede desde el aire con la banda del lema ──────────────────────────────────────────────── */
+/* ─── El grupo: el mosaico de las nueve, la obra de principio a fin y el oficio (la sede con la banda, sin uso desde el 26-11) */
 .grupo { background: var(--tinta); color: var(--papel); }
+/* arriba: el titular y el mosaico de las nueve (una se enciende cada vez: en color, en marcha, con su nombre y su raya) */
+.gcab { display: grid; gap: 28px; padding-block: 48px 56px; }
+.gcab__texto { display: grid; gap: 16px; align-content: end; }
+.mosaico { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mosaico li { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--piedra); }
+.mosaico video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(.95) brightness(1.06);
+  transition: filter .7s var(--ease), transform 1.4s var(--ease); }
+.mosaico li.is-activo video { filter: none; transform: scale(1.08); }
+.mosaico li::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c); transform: scaleX(0);
+  transform-origin: left; transition: transform .8s var(--ease); }
+.mosaico li.is-activo::after { transform: scaleX(1); }
+.mosaico span { position: absolute; left: 6px; bottom: 10px; padding: 3px 7px; border-radius: 6px; background: var(--papel); font-size: 11.5px;
+  font-weight: 650; white-space: nowrap; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .5s var(--ease); }
+.mosaico li.is-activo span { opacity: 1; transform: none; }
+
+/* todo conectado: las nueve alrededor del grupo, las conexiones entre ellas y el panel que cuenta con quién trabaja cada una */
+.red { padding-block: 72px 32px; }
+.red__cab { display: grid; gap: 12px; margin-bottom: 16px; }
+.red .antetitulo { color: var(--claro-suave); }
+.red__t { font-size: clamp(38px, 10vw, 104px); line-height: .96; font-weight: 200; letter-spacing: -.04em; text-wrap: balance; }
+.red__t b { font-weight: 760; }
+.red__cuerpo { display: grid; gap: 20px; }
+.red__lienzo { --f: clamp(46px, 12.5vw, 90px); position: relative; width: 100%; max-width: 760px; aspect-ratio: 1; margin-inline: auto; }
+.red__lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* sin transiciones de opacidad en lo que anima GSAP al entrar (leía el valor a medio camino); el foco atenúa con stroke-opacity */
+.red__lineas .radio { fill: none; stroke: rgba(245, 244, 241, .22); stroke-width: 1.6; stroke-dasharray: 4 8; transition: stroke-opacity .5s; }
+.base-a4__franja { fill: none; stroke: rgba(245, 244, 241, .06); stroke-width: 150; stroke-linecap: round; transition: stroke .5s; }
+.base-a4.is-luz .base-a4__franja { stroke: rgba(245, 244, 241, .12); }
+.base-a4__rotulo { font-family: 'Archivo', system-ui, sans-serif; font-size: 21px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase;
+  fill: rgba(245, 244, 241, .5); }
+.red__lineas .enlace { fill: none; stroke: rgba(245, 244, 241, .34); stroke-width: 2.2; stroke-linecap: round; transition: stroke .5s, stroke-width .5s, opacity .5s; }
+.red__lineas .enlace.is-luz { stroke: var(--c); stroke-width: 4; }
+/* lo que viaja por cada conexión: una ficha clara con el aro de quien lo da y el icono de lo que se pasa (nada de puntos) */
+.red__lineas .viaje circle { fill: var(--papel); stroke: var(--c); stroke-width: 3; }
+.red__lineas .viaje path, .red__lineas .viaje rect, .red__lineas .viaje g circle { fill: none; stroke: var(--tinta); stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round; }
+.red__lineas .viaje > * { transition: opacity .5s; }
+.red.is-foco .enlace:not(.is-luz), .red.is-foco .viaje:not(.is-luz) > * { opacity: .14; }
+.red.is-foco .radio { stroke-opacity: .4; }
+.red__centro { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 8px; text-align: center; transform: translate(-50%, -50%); }
+.red__centro img { width: clamp(64px, 16vw, 128px); height: auto; filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .45)); }
+.red__centro span { font-size: clamp(10.5px, 2.6vw, 13px); font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--claro-suave); }
+.red__nodos { position: absolute; inset: 0; }
+/* sin transición CSS en el nodo: lo anima GSAP al entrar (con una transición, GSAP leía la opacidad a medio camino) */
+.red__nodo { position: absolute; left: var(--x); top: var(--y); width: var(--f); height: var(--f); margin: calc(var(--f) / -2) 0 0 calc(var(--f) / -2); }
+.red__ficha { display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 3px solid var(--c); border-radius: 50%;
+  background: var(--papel); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); cursor: pointer; transition: box-shadow .45s, transform .45s var(--ease), opacity .5s; }
+.red__nodo.is-luz .red__ficha { transform: scale(1.16); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 38%, transparent), 0 12px 30px rgba(0, 0, 0, .45); }
+.red.is-foco .red__nodo:not(.is-luz):not(.is-vecino) .red__ficha { opacity: .4; }
+.red__logo { width: 60%; height: 60%; object-fit: contain; pointer-events: none; }
+.red__logo--ancho { width: 76%; height: 42%; }
+.red__nombre { position: absolute; top: calc(100% + 7px); left: 50%; display: none; transform: translateX(-50%); font-size: 12.5px; font-weight: 600;
+  white-space: nowrap; color: var(--claro-suave); pointer-events: none; }
+.red__nodo.is-luz .red__nombre { color: var(--papel); }
+.red__panel { display: grid; align-content: start; gap: 12px; min-height: 230px; padding: 22px; border: 1px solid var(--claro-hilo); border-radius: 16px; }
+.red__panel-logo { justify-self: start; height: 40px; width: auto; max-width: 190px; padding: 7px 12px; border-radius: 9px; background: var(--papel); object-fit: contain; }
+.red__panel-t { font-size: clamp(24px, 6vw, 36px); line-height: 1.05; font-weight: 250; letter-spacing: -.03em; text-wrap: balance; }
+.red__panel-t b { font-weight: 700; }
+.red__panel-p { font-size: 15.5px; color: var(--claro-suave); text-wrap: pretty; }
+.red__panel ul { display: grid; gap: 8px; margin-top: 4px; }
+.red__panel li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 15px; line-height: 1.35; }
+.red__panel li svg { width: 38px; height: 38px; padding: 7px; border-radius: 10px; background: var(--papel); box-shadow: inset 0 0 0 2px var(--c);
+  fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.red__panel li b { font-weight: 650; }
 /* la pista da el recorrido de scroll; la sede se queda quieta (sticky) mientras la banda se desenrolla */
 .sede-pista { position: relative; height: calc(125vw + 70svh); }
 .sede { --u: calc(100cqw / 1080); --s: max(calc(100cqw / 1600), calc(100cqh / 900)); position: sticky; top: calc((100svh - 125vw) / 2);
@@ -451,6 +515,7 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
   .nueve__pista { display: none; }
   .cifras__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .rueda__ficha span { display: block; }
+  .red__nombre { display: block; }
 }
 
 /* ─── 1024: escritorio ───────────────────────────────────────────────────────────────────────────────────── */
@@ -489,6 +554,14 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
   .cifras { padding-block: 120px 120px; }
   .mapa-ent { padding-block: 16px 128px; }
   .rueda { padding-block: 40px 160px; }
+  .gcab { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 5vw, 96px);
+    min-height: calc(100svh - var(--barra)); padding-block: 56px; }
+  .mosaico { gap: 8px; width: 100%; max-width: 640px; justify-self: end; }
+  .mosaico span { left: 10px; bottom: 14px; font-size: 13px; }
+  .red { padding-block: 128px 48px; }
+  .red__cab { margin-bottom: 8px; }
+  .red__cuerpo { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); align-items: center; gap: 56px; }
+  .red__panel { min-height: 340px; padding: 30px; }
   .rueda__cab { margin-bottom: 36px; }
   .mapa-ent__a { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: end; gap: 56px; }
   .mapa-ent__txt { padding-bottom: 8px; }

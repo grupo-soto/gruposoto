@@ -56,25 +56,77 @@
 
 <main id="contenido">
 
-  <header class="pagina envolver">
-    <h1 class="titular" data-titular>Medios propios, <b>siempre en marcha</b></h1>
-    <p class="pagina__entrada" data-titular-pie>Nueve empresas se reparten la obra de principio a fin con máquinas, camiones, planta y equipo propios.</p>
+  <!-- ─── Arriba: el titular y las nueve empresas en mosaico; una de cada vez se enciende (su toma del vídeo 3D en
+       color y en marcha) y la luz va pasando de una a otra ─── -->
+  <header class="gcab envolver">
+    <div class="gcab__texto">
+      <h1 class="titular" data-titular>Medios propios, <b>siempre en marcha</b></h1>
+      <p class="pagina__entrada" data-titular-pie>Nueve empresas se reparten la obra de principio a fin con máquinas, camiones, planta y equipo propios.</p>
+    </div>
+    <ul class="mosaico" data-mosaico aria-label="Las nueve empresas del grupo">
+      <li style="--c:var(--co-mava2000)"><video muted playsinline loop preload="none" poster="assets/video/empresas/mava2000.webp" data-src="assets/video/empresas/mava2000.mp4" aria-hidden="true"></video><span>Mava 2000</span></li>
+      <li style="--c:var(--co-soto-ecotrans)"><video muted playsinline loop preload="none" poster="assets/video/empresas/soto-ecotrans.webp" data-src="assets/video/empresas/soto-ecotrans.mp4" aria-hidden="true"></video><span>Soto-Ecotrans</span></li>
+      <li style="--c:var(--co-reciclados-soto)"><video muted playsinline loop preload="none" poster="assets/video/empresas/reciclados-soto.webp" data-src="assets/video/empresas/reciclados-soto.mp4" aria-hidden="true"></video><span>Reciclados Soto</span></li>
+      <li style="--c:var(--co-stam)"><video muted playsinline loop preload="none" poster="assets/video/empresas/stam.webp" data-src="assets/video/empresas/stam.mp4" aria-hidden="true"></video><span>Stam</span></li>
+      <li style="--c:var(--co-zentromachine)"><video muted playsinline loop preload="none" poster="assets/video/empresas/zentromachine.webp" data-src="assets/video/empresas/zentromachine.mp4" aria-hidden="true"></video><span>Zentromachine</span></li>
+      <li style="--c:var(--co-reverso)"><video muted playsinline loop preload="none" poster="assets/video/empresas/reverso.webp" data-src="assets/video/empresas/reverso.mp4" aria-hidden="true"></video><span>Reverso</span></li>
+      <li style="--c:var(--co-guica)"><video muted playsinline loop preload="none" poster="assets/video/empresas/guica.webp" data-src="assets/video/empresas/guica.mp4" aria-hidden="true"></video><span>Guica</span></li>
+      <li style="--c:var(--co-orbita)"><video muted playsinline loop preload="none" poster="assets/video/empresas/orbita.webp" data-src="assets/video/empresas/orbita.mp4" aria-hidden="true"></video><span>Órbita</span></li>
+      <li style="--c:var(--co-evorabeja)"><video muted playsinline loop preload="none" poster="assets/video/empresas/evorabeja.webp" data-src="assets/video/empresas/evorabeja.mp4" aria-hidden="true"></video><span>Évora Beja</span></li>
+    </ul>
   </header>
 
-  <!-- ─── El grupo: la sede desde el aire, con la banda del lema que cruza en diagonal y la marca de dónde estamos ─── -->
-  <section class="grupo" id="grupo" aria-labelledby="grupo-t" data-tono="oscuro">
-    <h2 class="oculto" id="grupo-t">La sede</h2>
-    <div class="sede-pista" data-sede>
-      <div class="sede">
-        <img class="sede__foto" loading="lazy" src="assets/img/carteles/sm/sede.webp" srcset="assets/img/carteles/sm/sede.webp 1000w, assets/img/carteles/sede.webp 1600w" sizes="(min-width: 640px) 100vw, 230vw" alt="La sede de Grupo Soto desde el aire: la nave, la flota de camiones y los acopios junto a la Autovía A-4, en Pinto" width="1600" height="900">
-        <div class="cinta" data-cinta aria-hidden="true">
-          <div class="cinta__papel"></div>
-          <p class="cinta__texto" data-cinta-texto><span>Siempre a punto, siempre en marcha</span><span>Siempre a punto, siempre en marcha</span><span>Siempre a punto, siempre en marcha</span></p>
+  <!-- ─── Una obra, de principio a fin: cómo se pasan el trabajo. En escritorio, una tira horizontal que avanza con el
+       scroll (pin de GSAP); en el móvil, un paso debajo de otro ─── -->
+  <section class="grupo" id="grupo" aria-labelledby="cadena-t" data-tono="oscuro">
+    <!-- ─── Todo conectado: las nueve alrededor del grupo, unidas al centro («una sola llamada») y entre ellas por lo que
+         se pasan (el hormigón, las máquinas, las tierras, el edificio…). Por cada conexión corren puntos del color de quien
+         entrega; al señalar una empresa (o una cada pocos segundos) se iluminan sus conexiones y el panel lo cuenta ─── -->
+    <div class="red" data-red>
+      <div class="red__cab envolver">
+        <p class="antetitulo">Así trabaja el grupo</p>
+        <h2 class="red__t" id="cadena-t">Lo que hace una, <b>lo usa otra</b></h2>
+      </div>
+      <div class="red__cuerpo envolver">
+        <div class="red__lienzo" data-red-lienzo>
+          <svg class="red__lineas" viewBox="0 0 1000 1000" aria-hidden="true" data-red-svg></svg>
+          <div class="red__centro">
+            <img src="assets/marca/logos/gs-iso.png" alt="" width="120" height="120" loading="lazy">
+            <span>Una sola llamada</span>
+          </div>
+          <ul class="red__nodos" aria-label="Las nueve empresas">
+          <li class="red__nodo" data-nodo="mava2000" style="--x:50.0%;--y:13.8%;--c:var(--co-mava2000)" data-nombre="Mava 2000" data-verbo="Construimos <b>la obra</b>" data-texto="Obra civil y edificación, con las ISO 9001, 14001 y 45001.">
+            <button class="red__ficha" type="button" aria-label="Mava 2000"><img class="red__logo" src="assets/marca/logos/mava2000-iso.svg" alt="" loading="lazy"></button><span class="red__nombre">Mava 2000</span>
+          </li>
+          <li class="red__nodo" data-nodo="stam" style="--x:74.8%;--y:20.4%;--c:var(--co-stam)" data-nombre="Stam" data-verbo="Equipamos <b>la obra</b>" data-texto="Maquinaria e implementos de alquiler, revisados y listos para trabajar.">
+            <button class="red__ficha" type="button" aria-label="Stam"><img class="red__logo red__logo--ancho" src="assets/marca/logos/stam.png" alt="" loading="lazy"></button><span class="red__nombre">Stam</span>
+          </li>
+          <li class="red__nodo" data-nodo="soto-ecotrans" style="--x:85.7%;--y:43.7%;--c:var(--co-soto-ecotrans)" data-nombre="Soto-Ecotrans" data-verbo="Transportamos <b>la obra</b>" data-texto="Flota propia por Madrid y Toledo: tierras, áridos, escombros y maquinaria.">
+            <button class="red__ficha" type="button" aria-label="Soto-Ecotrans"><img class="red__logo" src="assets/marca/logos/soto-ecotrans-iso.svg" alt="" loading="lazy"></button><span class="red__nombre">Soto-Ecotrans</span>
+          </li>
+          <li class="red__nodo" data-nodo="zentromachine" style="--x:83.4%;--y:69.3%;--c:var(--co-zentromachine)" data-nombre="Zentromachine" data-verbo="Vendemos <b>maquinaria</b>" data-texto="Compraventa y subasta de maquinaria de obra usada, revisada en taller.">
+            <button class="red__ficha" type="button" aria-label="Zentromachine"><img class="red__logo" src="assets/marca/logos/zentromachine-iso.svg" alt="" loading="lazy"></button><span class="red__nombre">Zentromachine</span>
+          </li>
+          <li class="red__nodo" data-nodo="reverso" style="--x:62.4%;--y:84.0%;--c:var(--co-reverso)" data-nombre="Reverso" data-verbo="Restauramos <b>el terreno</b>" data-texto="Rellena terrenos hundidos con tierras limpias y los vuelve a plantar.">
+            <button class="red__ficha" type="button" aria-label="Reverso"><img class="red__logo" src="assets/marca/logos/reverso-iso.svg" alt="" loading="lazy"></button><span class="red__nombre">Reverso</span>
+          </li>
+          <li class="red__nodo" data-nodo="evorabeja" style="--x:36.8%;--y:86.3%;--c:var(--co-evorabeja)" data-nombre="Évora Beja" data-verbo="Gestionamos <b>viviendas y locales</b>" data-texto="Gestiona, alquila y vende viviendas, locales y edificios.">
+            <button class="red__ficha" type="button" aria-label="Évora Beja"><img class="red__logo red__logo--ancho" src="assets/marca/logos/evorabeja.png" alt="" loading="lazy"></button><span class="red__nombre">Évora Beja</span>
+          </li>
+          <li class="red__nodo" data-nodo="guica" style="--x:18.6%;--y:68.1%;--c:var(--co-guica)" data-nombre="Guica" data-verbo="Formulamos <b>química profesional</b>" data-texto="Limpieza profesional desde 1979 para hostelería, industria y automoción.">
+            <button class="red__ficha" type="button" aria-label="Guica"><img class="red__logo red__logo--ancho" src="assets/marca/logos/guica.png" alt="" loading="lazy"></button><span class="red__nombre">Guica</span>
+          </li>
+          <li class="red__nodo" data-nodo="orbita" style="--x:12.0%;--y:43.3%;--c:var(--co-orbita)" data-nombre="Órbita" data-verbo="Alquilamos <b>turismos</b>" data-texto="Turismos para empresas y particulares, por días o para más tiempo.">
+            <button class="red__ficha" type="button" aria-label="Órbita"><img class="red__logo red__logo--ancho" src="assets/marca/logos/orbita.png" alt="" loading="lazy"></button><span class="red__nombre">Órbita</span>
+          </li>
+          <li class="red__nodo" data-nodo="reciclados-soto" style="--x:26.7%;--y:22.3%;--c:var(--co-reciclados-soto)" data-nombre="Reciclados Soto" data-verbo="Fabricamos <b>el hormigón</b>" data-texto="Planta de hormigón para obra civil y edificación.">
+            <button class="red__ficha" type="button" aria-label="Reciclados Soto"><img class="red__logo" src="assets/marca/logos/reciclados-soto-iso.svg" alt="" loading="lazy"></button><span class="red__nombre">Reciclados Soto</span>
+          </li>
+          </ul>
         </div>
-        <div class="marca" data-marca>
-          <i class="marca__punto" data-marca-punto></i>
-          <span class="marca__linea" data-marca-linea></span>
-          <p class="marca__etiqueta" data-marca-etiqueta><img src="assets/marca/logos/gs-logo.png" alt="Grupo Soto" width="640" height="141"><span>Autovía A-4, km 21,2<br>Pinto (Madrid)</span></p>
+        <div class="red__panel" data-red-panel aria-live="polite">
+          <p class="red__panel-t">Nueve empresas, <b>una sola red</b></p>
+          <p class="red__panel-p">Lo que sale de una empresa entra en otra: el hormigón, las máquinas, las tierras, los edificios. Y todo empieza con la misma llamada al 916 92 15 60. Señala una empresa para ver con quién trabaja.</p>
         </div>
       </div>
     </div>
