@@ -46,10 +46,12 @@ ul, ol { list-style: none; }
 main { padding-top: var(--barra); }
 .junto { white-space: nowrap; }
 
-/* El punto final de los titulares es una marca de replanteo en spray («Siempre a punto»), como en los carteles */
+/* El punto final de los titulares es una marca de replanteo en spray («Siempre a punto»), como en los carteles.
+   La imagen solo pone la forma (máscara): el color es piedra, el del logo. Nada de naranja, que es de Zentromachine (01-12). */
 .punto { position: relative; display: inline-block; width: .5em; height: .5em; margin-left: .07em; }
 .punto::after { content: ''; position: absolute; left: 50%; top: 50%; width: 220%; height: 220%; transform: translate(-50%, -50%);
-  background: url(../img/carteles/punto.webp) center / contain no-repeat; mix-blend-mode: multiply; }
+  background: var(--punto, #A39C95);
+  -webkit-mask: url(../img/carteles/punto.webp) center / contain no-repeat; mask: url(../img/carteles/punto.webp) center / contain no-repeat; }
 
 
 .titular { font-size: clamp(46px, 13vw, 128px); line-height: .96; font-weight: 200; letter-spacing: -.04em; text-wrap: balance; }
@@ -160,6 +162,8 @@ main { padding-top: var(--barra); }
 .emp__n { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 3px 8px; border-radius: 6px; background: var(--papel);
   font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .emp__logo { height: 26px; width: auto; max-width: 180px; object-fit: contain; object-position: left center; margin-top: 8px; }
+/* Guica y Évora Beja tienen el logo en vertical (símbolo encima del nombre): a la altura de los demás no se leen */
+.emp__logo--alto { height: 44px; }
 .emp__t { font-size: clamp(26px, 7vw, 34px); line-height: 1.04; font-weight: 250; letter-spacing: -.03em; }
 .emp__t b { font-weight: 700; }
 .emp__p { font-size: 15px; line-height: 1.45; color: var(--suave); text-wrap: pretty; }
@@ -299,6 +303,7 @@ main { padding-top: var(--barra); }
   box-shadow: 0 16px 36px rgba(23, 33, 36, .14); }
 .capitulo--bocadillo.fuera { opacity: 0; visibility: hidden; }
 .capitulo__logo { height: 22px; width: auto; max-width: 170px; object-fit: contain; object-position: left center; }
+.capitulo__logo--alto { height: 40px; }
 .capitulo__nombre { font-size: clamp(36px, 10vw, 60px); line-height: .92; font-weight: 760; letter-spacing: -.045em; }
 .capitulo__t { font-size: clamp(19px, 5vw, 24px); line-height: 1.1; font-weight: 250; letter-spacing: -.02em; text-wrap: balance; }
 .capitulo--panel .capitulo__t { font-size: clamp(22px, 6vw, 30px); }
@@ -493,7 +498,7 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
 /* ─── Pie ────────────────────────────────────────────────────────────────────────────────────────────────── */
 .pie { padding-block: 72px 28px; background: var(--tinta); color: var(--papel); }
 .pie__lema { font-size: clamp(40px, 10.4vw, 136px); line-height: .98; font-weight: 200; letter-spacing: -.04em; }
-.pie .punto::after { mix-blend-mode: normal; }
+.pie .punto { --punto: var(--piedra); }
 .pie__columnas { display: grid; gap: 32px; margin-top: 56px; font-size: 16px; }
 .pie h3 { margin-bottom: 10px; font-size: 14px; font-weight: 500; color: var(--claro-suave); }
 .pie li a { display: inline-block; padding: 5px 0; }
@@ -560,6 +565,8 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
   .nueve__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 28px; }
   .emp__t { font-size: clamp(26px, 2.2vw, 34px); }
   .cifras { padding-block: 120px 120px; }
+  .cifra__p { max-width: 26ch; font-size: 16.5px; color: rgba(23, 33, 36, .72); }   /* que no se pierda junto a cifras de 124 px */
+  .emp__p { font-size: 16px; }
   .mapa-ent { padding-block: 16px 128px; }
   .rueda { padding-block: 40px 160px; }
   .gcab { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 5vw, 96px);
@@ -590,6 +597,7 @@ html:not(.js) .capitulo { position: static; width: auto; opacity: 1; visibility:
   .capitulo--panel { right: auto; bottom: 40px; width: min(480px, 36vw); padding: 26px 26px 22px; gap: 12px; }
   .capitulo--bocadillo { width: 340px; padding: 16px 18px 14px; }
   .capitulo__logo { height: 24px; }
+  .capitulo__logo--alto { height: 44px; }
   .capitulo__nombre { font-size: clamp(48px, 4.2vw, 68px); }
   .capitulo--panel .capitulo__t { font-size: clamp(26px, 2.1vw, 34px); }
   .capitulo__t { font-size: 24px; }
