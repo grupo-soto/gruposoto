@@ -73,10 +73,95 @@
           <p class="etiqueta__entrada">Cuéntanos qué obra tienes entre manos. <b>Te ponemos con la empresa que la hace</b> y seguimos contigo hasta el final.</p>
           <ul class="acciones">
             <li><a href="tel:+34916921560"><span>Llamar</span><b>916 921 560</b><i aria-hidden="true">→</i></a></li>
-            <li><a href="mailto:admon@gruposoto.net"><span>Escribir</span><b>admon@gruposoto.net</b><i aria-hidden="true">→</i></a></li>
-            <li><a href="https://maps.google.com/?q=Autov%C3%ADa%20A-4%20km%2021%2C2%20Pinto%20Madrid" target="_blank" rel="noopener"><span>Venir</span><b>Autovía A-4, km 21,2 · Pinto</b><i aria-hidden="true">↗</i></a></li>
+            <li><a href="#que-necesitas"><span>Escribir</span><b>Cuéntanos qué necesitas</b><i aria-hidden="true">↓</i></a></li>
+            <li><a href="mailto:admon@gruposoto.net"><span>Correo</span><b>admon@gruposoto.net</b><i aria-hidden="true">→</i></a></li>
+            <li><a href="#como-llegar"><span>Venir</span><b>Autovía A-4, km 21,2 · Pinto</b><i aria-hidden="true">↓</i></a></li>
             <li><a href="https://gruposoto.net/unete-a-nosotros/"><span>Trabajar aquí</span><b>Envíanos tu currículum</b><i aria-hidden="true">→</i></a></li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ¿Qué necesitas?: eliges lo que buscas, la hoja dice qué empresa lo hace y te deja el mensaje preparado ─── -->
+  <section class="pide" id="que-necesitas" aria-labelledby="pide-t" data-pide>
+    <div class="envolver">
+      <header class="pide__cab">
+        <p class="pide__antes">Escríbenos</p>
+        <h2 class="titular pide__t" id="pide-t" data-titular>¿Qué necesitas<b>?</b></h2>
+        <p class="pide__entrada">Elige lo que buscas y te decimos qué empresa del grupo lo hace. Tu mensaje nos llega con su nombre y se lo pasamos a quien lo lleva.</p>
+      </header>
+      <div class="pide__cuerpo">
+        <fieldset class="opciones">
+          <legend class="oculto">Qué necesitas</legend>
+          <label class="opcion" style="--c:var(--co-mava2000)"><input type="radio" name="necesidad" value="mava2000" data-empresa="Mava 2000" data-que="Hacer una obra" data-hace="Obra civil y edificación desde hace más de 28 años, con certificados ISO 9001, 14001 y 45001." data-logo="assets/marca/logos/mava2000-horizontal.svg" data-web="https://mava2000.es/"><span class="opcion__n">01</span><span class="opcion__q">Hacer <b>una obra</b></span><span class="opcion__e">Mava 2000</span></label>
+          <label class="opcion" style="--c:var(--co-soto-ecotrans)"><input type="radio" name="necesidad" value="soto-ecotrans" data-empresa="Soto-Ecotrans" data-que="Transportar tierras, áridos o maquinaria" data-hace="Transporte de obra con flota propia por Madrid y Toledo: tierras, áridos, escombros, contenedores y maquinaria." data-logo="assets/marca/logos/soto-ecotrans-horizontal.svg" data-web="https://soto-ecotrans.com/"><span class="opcion__n">02</span><span class="opcion__q">Mover <b>tierras o áridos</b></span><span class="opcion__e">Soto-Ecotrans</span></label>
+          <label class="opcion" style="--c:var(--co-reciclados-soto)"><input type="radio" name="necesidad" value="reciclados-soto" data-empresa="Reciclados Soto" data-que="Pedir hormigón" data-hace="Planta de hormigón: fabricamos el hormigón para tu obra." data-logo="assets/marca/logos/reciclados-soto-horizontal.svg" data-web="https://recicladossoto.es/"><span class="opcion__n">03</span><span class="opcion__q">Pedir <b>hormigón</b></span><span class="opcion__e">Reciclados Soto</span></label>
+          <label class="opcion" style="--c:var(--co-reverso-accion)"><input type="radio" name="necesidad" value="reverso" data-empresa="Reverso" data-que="Llevar tierras o restaurar un terreno" data-hace="Restauración de terrenos: excavamos, rellenamos con tierras limpias y volvemos a plantar." data-logo="assets/marca/logos/reverso-horizontal.svg" data-web="https://recuperacionesyvertidossoto.com/"><span class="opcion__n">04</span><span class="opcion__q">Llevar <b>tierras limpias</b></span><span class="opcion__e">Reverso</span></label>
+          <label class="opcion" style="--c:var(--co-stam)"><input type="radio" name="necesidad" value="stam" data-empresa="Stam" data-que="Alquilar maquinaria" data-hace="Alquiler de maquinaria para obra." data-logo="assets/marca/logos/stam.png"><span class="opcion__n">05</span><span class="opcion__q">Alquilar <b>maquinaria</b></span><span class="opcion__e">Stam</span></label>
+          <label class="opcion" style="--c:var(--co-zentromachine)"><input type="radio" name="necesidad" value="zentromachine" data-empresa="Zentromachine" data-que="Comprar o vender maquinaria" data-hace="Compraventa y subastas de maquinaria: más de 800 equipos a la venta." data-logo="assets/marca/logos/zentromachine-nombre.svg" data-web="https://www.subastaszentromachine.com/es"><span class="opcion__n">06</span><span class="opcion__q">Comprar o vender <b>una máquina</b></span><span class="opcion__e">Zentromachine</span></label>
+          <label class="opcion" style="--c:var(--co-guica)"><input type="radio" name="necesidad" value="guica" data-empresa="Guica" data-que="Química y limpieza profesional" data-hace="Química profesional desde 1979, con certificados ISO 9001 y 14001: productos de limpieza y mantenimiento para empresas." data-logo="assets/marca/logos/guica.png" data-alto data-web="https://www.guica.es/"><span class="opcion__n">07</span><span class="opcion__q">Productos <b>de limpieza</b></span><span class="opcion__e">Guica</span></label>
+          <label class="opcion" style="--c:var(--co-orbita)"><input type="radio" name="necesidad" value="orbita" data-empresa="Órbita" data-que="Alquilar un coche" data-hace="Alquiler de turismos." data-logo="assets/marca/logos/orbita.png"><span class="opcion__n">08</span><span class="opcion__q">Alquilar <b>un coche</b></span><span class="opcion__e">Órbita</span></label>
+          <label class="opcion" style="--c:var(--co-evorabeja)"><input type="radio" name="necesidad" value="evorabeja" data-empresa="Évora Beja" data-que="Alquilar o gestionar un inmueble" data-hace="Gestión inmobiliaria: viviendas en alquiler y gestión de inmuebles." data-logo="assets/marca/logos/evorabeja.png" data-alto><span class="opcion__n">09</span><span class="opcion__q">Una vivienda <b>o un local</b></span><span class="opcion__e">Évora Beja</span></label>
+        </fieldset>
+
+        <form class="hoja" data-hoja novalidate>
+          <div class="hoja__quien" aria-live="polite">
+            <img class="hoja__logo" src="assets/marca/logos/gs-logo.png" alt="Grupo Soto" data-hoja-logo>
+            <p class="hoja__hace" data-hoja-hace>Elige qué necesitas o escríbenos directamente: lo pasamos a la empresa que lo hace.</p>
+            <a class="hoja__web" href="#" target="_blank" rel="noopener" data-hoja-web hidden><span data-hoja-dominio></span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hoja__campos">
+            <label class="campo"><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
+            <label class="campo"><span>Teléfono</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label class="campo campo--ancho"><span>Correo <small>(si prefieres respuesta por escrito)</small></span><input name="correo" type="email" autocomplete="email"></label>
+            <label class="campo campo--ancho"><span>¿Dónde? <small>(localidad de la obra o del servicio)</small></span><input name="donde" autocomplete="address-level2"></label>
+            <label class="campo campo--ancho"><span>Cuéntanos</span><textarea name="mensaje" rows="4" placeholder="Qué necesitas, para cuándo y cualquier detalle que nos ayude."></textarea></label>
+          </div>
+          <p class="hoja__error" data-hoja-error hidden>Déjanos tu nombre y un teléfono para poder llamarte.</p>
+          <div class="hoja__pie">
+            <button class="boton boton--tinta" type="submit"><span data-hoja-boton>Preparar el correo</span> <span aria-hidden="true">→</span></button>
+            <a class="hoja__tel" href="tel:+34916921560">o llama al <b>916 921 560</b></a>
+          </div>
+          <p class="hoja__nota" data-hoja-nota hidden>Se ha abierto tu correo con el mensaje listo para enviar a admon@gruposoto.net. Si no se abre, llámanos.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Cómo llegar: el plano de la zona (OpenStreetMap, scripts/contacto-mapa.mjs) con la sede marcada como en un plano de obra ─── -->
+  <section class="llegar" id="como-llegar" aria-labelledby="llegar-t" data-llegar>
+    <div class="envolver">
+      <h2 class="titular llegar__t" id="llegar-t" data-titular>Cómo <b>llegar</b></h2>
+      <div class="llegar__cuerpo">
+        <figure class="plano" aria-label="Plano de la zona: la sede de Grupo Soto en el kilómetro 21,2 de la A-4, junto a Pinto">
+          <div class="plano__caja"><div class="plano__lienzo">
+            <img class="plano__fondo" src="assets/img/contacto/plano.svg" alt="" width="1200" height="800" loading="lazy">
+            <span class="plano__et plano__et--sentido" style="--x:59.5%;--y:4%">↑ Madrid</span>
+            <span class="plano__et plano__et--sentido" style="--x:67.4%;--y:95%">Aranjuez ↓</span>
+            <span class="plano__et plano__et--pueblo" style="--x:49.9%;--y:22%">Pinto</span>
+            <span class="plano__et plano__et--via" style="--x:62.4%;--y:12%">A-4</span>
+            <span class="plano__et plano__et--salida" style="--x:59.7%;--y:21.9%" title="Salida 20">20</span>
+            <span class="plano__et plano__et--salida" style="--x:60.6%;--y:54.1%" title="Salida 22">22</span>
+            <span class="plano__sede" style="--x:60%;--y:41.25%" data-plano-sede>
+              <span class="plano__cota" aria-hidden="true"></span>
+              <span class="plano__ficha"><img src="assets/marca/logos/gs-iso.png" alt="" width="28" height="28"><span><b>Grupo Soto</b>A-4, km 21,2</span></span>
+            </span>
+            <span class="plano__escala" aria-hidden="true"><i></i>500 m</span>
+            <span class="plano__norte" aria-hidden="true">N</span>
+          </div></div>
+          <figcaption class="plano__fuente">Plano: © colaboradores de OpenStreetMap</figcaption>
+        </figure>
+        <div class="llegar__datos">
+          <dl class="datos">
+            <div><dt>Dirección</dt><dd>Autovía A-4, km 21,2<br>28320 Pinto (Madrid)</dd></div>
+            <div><dt>Desde Madrid</dt><dd>21 kilómetros por la A-4 desde el kilómetro 0 de la Puerta del Sol, entre las salidas 20 y 22.</dd></div>
+            <div><dt>Antes de venir</dt><dd>Llámanos al <a href="tel:+34916921560">916 921 560</a> y te esperamos con quien lleva tu obra.</dd></div>
+          </dl>
+          <div class="llegar__botones">
+            <a class="boton boton--tinta" href="https://maps.google.com/?q=Autov%C3%ADa%20A-4%20km%2021%2C2%2028320%20Pinto%20Madrid" target="_blank" rel="noopener">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+            <a class="boton" href="https://waze.com/ul?q=Autov%C3%ADa%20A-4%20km%2021%2C2%20Pinto&amp;navigate=yes" target="_blank" rel="noopener">Ir con Waze <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -110,9 +195,9 @@
       <nav aria-labelledby="pie-legal">
         <h3 id="pie-legal">Legal</h3>
         <ul>
-          <li><a href="https://gruposoto.net/aviso-legal/">Aviso legal</a></li>
-          <li><a href="https://gruposoto.net/politica-de-privacidad/">Privacidad</a></li>
-          <li><a href="https://gruposoto.net/politica-de-cookies/">Cookies</a></li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
           <li><a href="https://gruposoto.net/unete-a-nosotros/">Trabaja con nosotros</a></li>
         </ul>
       </nav>

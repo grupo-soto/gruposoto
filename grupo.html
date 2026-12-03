@@ -56,44 +56,23 @@
 
 <main id="contenido">
 
-  <!-- ─── Arriba: el titular y las nueve empresas en mosaico; una de cada vez se enciende (su toma del vídeo 3D en
-       color y en marcha) y la luz va pasando de una a otra ─── -->
-  <header class="gcab envolver">
-    <div class="gcab__texto">
-      <h1 class="titular" data-titular>Medios propios, <b>siempre en marcha</b></h1>
-      <p class="pagina__entrada" data-titular-pie>Nueve empresas se reparten la obra de principio a fin con máquinas, camiones, planta y equipo propios.</p>
-    </div>
-    <ul class="mosaico" data-mosaico aria-label="Las nueve empresas del grupo">
-      <li style="--c:var(--co-mava2000)"><video muted playsinline preload="none" poster="assets/video/empresas/mava2000.webp" data-src="assets/video/empresas/mava2000.mp4" aria-hidden="true"></video><span>Mava 2000</span></li>
-      <li style="--c:var(--co-soto-ecotrans)"><video muted playsinline preload="none" poster="assets/video/empresas/soto-ecotrans.webp" data-src="assets/video/empresas/soto-ecotrans.mp4" aria-hidden="true"></video><span>Soto-Ecotrans</span></li>
-      <li style="--c:var(--co-reciclados-soto)"><video muted playsinline preload="none" poster="assets/video/empresas/reciclados-soto.webp" data-src="assets/video/empresas/reciclados-soto.mp4" aria-hidden="true"></video><span>Reciclados Soto</span></li>
-      <li style="--c:var(--co-stam)"><video muted playsinline preload="none" poster="assets/video/empresas/stam.webp" data-src="assets/video/empresas/stam.mp4" aria-hidden="true"></video><span>Stam</span></li>
-      <li style="--c:var(--co-zentromachine)"><video muted playsinline preload="none" poster="assets/video/empresas/zentromachine.webp" data-src="assets/video/empresas/zentromachine.mp4" aria-hidden="true"></video><span>Zentromachine</span></li>
-      <li style="--c:var(--co-reverso)"><video muted playsinline preload="none" poster="assets/video/empresas/reverso.webp" data-src="assets/video/empresas/reverso.mp4" aria-hidden="true"></video><span>Reverso</span></li>
-      <li style="--c:var(--co-guica)"><video muted playsinline preload="none" poster="assets/video/empresas/guica.webp" data-src="assets/video/empresas/guica.mp4" aria-hidden="true"></video><span>Guica</span></li>
-      <li style="--c:var(--co-orbita)"><video muted playsinline preload="none" poster="assets/video/empresas/orbita.webp" data-src="assets/video/empresas/orbita.mp4" aria-hidden="true"></video><span>Órbita</span></li>
-      <li style="--c:var(--co-evorabeja)"><video muted playsinline preload="none" poster="assets/video/empresas/evorabeja.webp" data-src="assets/video/empresas/evorabeja.mp4" aria-hidden="true"></video><span>Évora Beja</span></li>
-    </ul>
-  </header>
-
-  <!-- ─── Una obra, de principio a fin: cómo se pasan el trabajo. En escritorio, una tira horizontal que avanza con el
-       scroll (pin de GSAP); en el móvil, un paso debajo de otro ─── -->
+  <!-- ─── Arriba del todo (02-12): la red del grupo y, debajo, el oficio y la ficha ─── -->
   <section class="grupo" id="grupo" aria-labelledby="cadena-t" data-tono="oscuro">
     <!-- ─── Todo conectado: las nueve alrededor del grupo, unidas al centro («una sola llamada») y entre ellas por lo que
          se pasan (el hormigón, las máquinas, las tierras, el edificio…). Por cada conexión corren puntos del color de quien
          entrega; al señalar una empresa (o una cada pocos segundos) se iluminan sus conexiones y el panel lo cuenta ─── -->
-    <div class="red" data-red>
+    <div class="red red--arriba" data-red>
       <div class="red__cab envolver">
         <p class="antetitulo">Así trabaja el grupo</p>
-        <h2 class="red__t" id="cadena-t">Lo que hace una, <b>lo usa otra</b></h2>
+        <h1 class="red__t" id="cadena-t">Lo que hace una, <b>lo usa otra</b></h1>
       </div>
       <div class="red__cuerpo envolver">
         <div class="red__lienzo" data-red-lienzo>
           <svg class="red__lineas" viewBox="0 0 1000 1000" aria-hidden="true" data-red-svg></svg>
-          <div class="red__centro">
-            <img src="assets/marca/logos/gs-iso.png" alt="" width="120" height="120" loading="lazy">
+          <button class="red__centro" type="button" data-red-centro aria-label="Ver todas las conexiones del grupo">
+            <img src="assets/marca/logos/gs-iso.png" alt="" width="120" height="120">
             <span>Una sola llamada</span>
-          </div>
+          </button>
           <ul class="red__nodos" aria-label="Las nueve empresas">
           <li class="red__nodo" data-nodo="mava2000" style="--x:50.0%;--y:13.8%;--c:var(--co-mava2000)" data-nombre="Mava 2000" data-verbo="Construimos <b>la obra</b>" data-texto="Obra civil y edificación, con las ISO 9001, 14001 y 45001.">
             <button class="red__ficha" type="button" aria-label="Mava 2000"><img class="red__logo" src="assets/marca/logos/mava2000-iso.svg" alt="" loading="lazy"></button><span class="red__nombre">Mava 2000</span>
@@ -126,7 +105,7 @@
         </div>
         <div class="red__panel" data-red-panel aria-live="polite">
           <p class="red__panel-t">Nueve empresas, <b>una sola red</b></p>
-          <p class="red__panel-p">Lo que sale de una empresa entra en otra: el hormigón, las máquinas, las tierras, los edificios. Y todo empieza con la misma llamada al 916 921 560. Señala una empresa para ver con quién trabaja.</p>
+          <p class="red__panel-p">Lo que sale de una empresa entra en otra: el hormigón, las máquinas, las tierras, los edificios. Y todo empieza con la misma llamada al 916 921 560. Señala una empresa para ver con quién trabaja, o pulsa el logo del grupo para verlas todas a la vez.</p>
         </div>
       </div>
     </div>
@@ -142,6 +121,26 @@
         <div class="ficha__fila"><dt>Lo que sobra</dt><dd>Las tierras y los escombros limpios de la obra rellenan y restauran terrenos con Reverso</dd></div>
       </dl>
     </div>
+  </section>
+
+  <!-- ─── Debajo de la red: el titular y las nueve empresas en mosaico; una de cada vez se enciende (su toma del vídeo 3D en
+       color y en marcha) y la luz va pasando de una a otra ─── -->
+  <section class="gcab envolver" aria-labelledby="gcab-t">
+    <div class="gcab__texto">
+      <h2 class="titular" id="gcab-t" data-titular>Medios propios, <b>siempre en marcha</b></h2>
+      <p class="pagina__entrada" data-titular-pie>Nueve empresas se reparten la obra de principio a fin con máquinas, camiones, planta y equipo propios.</p>
+    </div>
+    <ul class="mosaico" data-mosaico aria-label="Las nueve empresas del grupo">
+      <li style="--c:var(--co-mava2000)"><video muted playsinline preload="none" poster="assets/video/empresas/mava2000.webp" data-src="assets/video/empresas/mava2000.mp4" aria-hidden="true"></video><span>Mava 2000</span></li>
+      <li style="--c:var(--co-soto-ecotrans)"><video muted playsinline preload="none" poster="assets/video/empresas/soto-ecotrans.webp" data-src="assets/video/empresas/soto-ecotrans.mp4" aria-hidden="true"></video><span>Soto-Ecotrans</span></li>
+      <li style="--c:var(--co-reciclados-soto)"><video muted playsinline preload="none" poster="assets/video/empresas/reciclados-soto.webp" data-src="assets/video/empresas/reciclados-soto.mp4" aria-hidden="true"></video><span>Reciclados Soto</span></li>
+      <li style="--c:var(--co-stam)"><video muted playsinline preload="none" poster="assets/video/empresas/stam.webp" data-src="assets/video/empresas/stam.mp4" aria-hidden="true"></video><span>Stam</span></li>
+      <li style="--c:var(--co-zentromachine)"><video muted playsinline preload="none" poster="assets/video/empresas/zentromachine.webp" data-src="assets/video/empresas/zentromachine.mp4" aria-hidden="true"></video><span>Zentromachine</span></li>
+      <li style="--c:var(--co-reverso)"><video muted playsinline preload="none" poster="assets/video/empresas/reverso.webp" data-src="assets/video/empresas/reverso.mp4" aria-hidden="true"></video><span>Reverso</span></li>
+      <li style="--c:var(--co-guica)"><video muted playsinline preload="none" poster="assets/video/empresas/guica.webp" data-src="assets/video/empresas/guica.mp4" aria-hidden="true"></video><span>Guica</span></li>
+      <li style="--c:var(--co-orbita)"><video muted playsinline preload="none" poster="assets/video/empresas/orbita.webp" data-src="assets/video/empresas/orbita.mp4" aria-hidden="true"></video><span>Órbita</span></li>
+      <li style="--c:var(--co-evorabeja)"><video muted playsinline preload="none" poster="assets/video/empresas/evorabeja.webp" data-src="assets/video/empresas/evorabeja.mp4" aria-hidden="true"></video><span>Évora Beja</span></li>
+    </ul>
   </section>
 
 </main>
@@ -172,9 +171,9 @@
       <nav aria-labelledby="pie-legal">
         <h3 id="pie-legal">Legal</h3>
         <ul>
-          <li><a href="https://gruposoto.net/aviso-legal/">Aviso legal</a></li>
-          <li><a href="https://gruposoto.net/politica-de-privacidad/">Privacidad</a></li>
-          <li><a href="https://gruposoto.net/politica-de-cookies/">Cookies</a></li>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
           <li><a href="https://gruposoto.net/unete-a-nosotros/">Trabaja con nosotros</a></li>
         </ul>
       </nav>
